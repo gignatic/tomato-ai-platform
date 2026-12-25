@@ -78,6 +78,16 @@ Enable with `ENABLE_EVAL_HOOKS=true`:
 
 ---
 
+## Live URLs
+
+- **Gateway API (for automated tests):** `https://tomato-ai-platform-kjpo.onrender.com`
+- **Admin & Observability Dashboard (Vercel):** `https://tomato-ai-platform-blue.vercel.app`
+- **Architecture & Data Model:** [ARCHITECTURE.md](./ARCHITECTURE.md)
+
+## AI Usage Log
+
+- Built with AI-assisted development (Google Antigravity) for rapid scaffolding of FastAPI services, React/Vite Admin UI, guardrails, tests, and deployment configs. All architecture decisions, required evaluation contracts, live debugging (Render `psycopg2` driver, active 2026 Groq/Gemini model IDs, streaming DB session concurrency fix), and end-to-end verification were reviewed and tested live against production.
+
 ## Quick Start (Local)
 
 ```powershell
