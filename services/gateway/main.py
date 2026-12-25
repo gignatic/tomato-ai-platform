@@ -164,6 +164,17 @@ async def _fire_shadow_request(
     )
 
 
+@app.get("/")
+def root() -> dict[str, Any]:
+    return {
+        "service": "Tomato AI Platform Gateway",
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/health",
+        "chat_endpoint": "POST /v1/chat/completions",
+    }
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
     s = get_settings()

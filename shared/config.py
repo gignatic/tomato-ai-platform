@@ -26,9 +26,9 @@ class Settings(BaseSettings):
     openrouter_api_key: str = ""
 
     # Model overrides
-    groq_default_model: str = "llama-3.1-8b-instant"
-    groq_quality_model: str = "llama-3.3-70b-versatile"
-    gemini_default_model: str = "gemini-3.8-flash"
+    groq_default_model: str = "openai/gpt-oss-20b"
+    groq_quality_model: str = "openai/gpt-oss-120b"
+    gemini_default_model: str = "gemini-3.5-flash-lite"
     gemini_quality_model: str = "gemini-3.8-flash"
     openai_default_model: str = "gpt-4o-mini"
 
@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     cb_recovery_timeout_seconds: int = 30
 
     # Routing / Retry
-    provider_timeout_seconds: float = 25.0
+    provider_timeout_seconds: float = 15.0
     max_retries_per_provider: int = 2
     retry_backoff_base_seconds: float = 0.15
 
