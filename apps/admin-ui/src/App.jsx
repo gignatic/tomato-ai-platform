@@ -116,9 +116,17 @@ export default function App() {
     }
   };
 
+  const hasActiveEval = (evals.runs || []).some((r) => r.status === 'pending' || r.status === 'running');
+
   useEffect(() => {
     loadAll();
   }, []);
+
+  useEffect(() => {
+    if (!hasActiveEval) return undefined;
+    const timer = setInterval(loadAll, 3000);
+    return () => clearInterval(timer);
+  }, [hasActiveEval]);
 
   const handleCreateTeam = async (e) => {
     e.preventDefault();
@@ -492,10 +500,15 @@ export default function App() {
                   <h2 className="text-sm font-semibold text-white">Registry Versions</h2>
                   <button
                     onClick={handleRunEval}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
+                    disabled={hasActiveEval}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition ${
+                      hasActiveEval
+                        ? 'cursor-not-allowed bg-slate-700 text-slate-300'
+                        : 'bg-sky-600 hover:bg-sky-500'
+                    }`}
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Run v1 vs v2 Eval
+                    <Sparkles className={`h-3.5 w-3.5 ${hasActiveEval ? 'animate-pulse' : ''}`} />
+                    {hasActiveEval ? 'Eval Running...' : 'Run v1 vs v2 Eval'}
                   </button>
                 </div>
                 {prompts.map((p) => (

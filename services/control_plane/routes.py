@@ -328,6 +328,22 @@ def start_eval_run(body: EvalRunRequest, bg: BackgroundTasks, db: Session = Depe
     dataset = db.query(EvalDataset).filter(EvalDataset.name == body.dataset_name).first()
     if not dataset:
         raise HTTPException(status_code=404, detail=f"Dataset '{body.dataset_name}' not found")
+    in_flight = (
+        db.query(EvalRun)
+        .filter(
+            EvalRun.dataset_id == dataset.id,
+            EvalRun.prompt_name == body.prompt_name,
+            EvalRun.prompt_v1 == body.prompt_v1,
+            EvalRun.prompt_v2 == body.prompt_v2,
+            EvalRun.status.in_(["pending", "running"]),
+        )
+        .first()
+    )
+    if in_flight:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Eval run '{in_flight.id}' is already {in_flight.status} for {body.prompt_name} v{body.prompt_v1} vs v{body.prompt_v2}.",
+        )
     models = body.models
     if not models:
         enabled = set(get_settings().configured_providers())
