@@ -28,8 +28,8 @@ class Settings(BaseSettings):
     # Model overrides
     groq_default_model: str = "llama-3.1-8b-instant"
     groq_quality_model: str = "llama-3.3-70b-versatile"
-    gemini_default_model: str = "gemini-2.0-flash"
-    gemini_quality_model: str = "gemini-2.5-pro-preview-03-25"
+    gemini_default_model: str = "gemini-3.8-flash"
+    gemini_quality_model: str = "gemini-3.8-flash"
     openai_default_model: str = "gpt-4o-mini"
 
     # Semantic Cache

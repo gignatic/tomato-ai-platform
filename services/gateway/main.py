@@ -450,6 +450,7 @@ async def chat_completions(
                     succeeded = True
                     break
                 except ProviderError as exc:
+                    print(f"[gateway] provider error (stream): {exc}", flush=True)
                     cb.record_failure(spec.provider)
                     last_error = str(exc)
                     fallback_used = True
@@ -550,6 +551,7 @@ async def chat_completions(
                     fallback_used = True
                 break
             except ProviderError as exc:
+                print(f"[gateway] provider error (attempt {attempt + 1}): {exc}", flush=True)
                 last_error = str(exc)
                 retry_count += 1
                 retryable = exc.status_code in (429, 500, 502, 503, 504)
